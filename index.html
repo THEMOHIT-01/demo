@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SkillBugz - Learn. Build. Grow. Together.</title>
+    <meta
+      name="description"
+      content="SkillBugz is a student-driven tech community focused on learning, collaboration, hackathons, and building real-world skills together."
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,aspect-ratio"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#6366f1",
+              secondary: "#8b5cf6",
+              ink: "#0f172a",
+              muted: "#475569",
+              surface: "#f8fafc",
+            },
+            fontFamily: {
+              sans: ["Plus Jakarta Sans", "sans-serif"],
+              display: ["Space Grotesk", "sans-serif"],
+            },
+            boxShadow: {
+              card: "0 24px 60px rgba(15, 23, 42, 0.12)",
+              glow: "0 20px 80px rgba(99, 102, 241, 0.25)",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :root {
+        color-scheme: light;
+      }
+
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background:
+          radial-gradient(circle at top left, rgba(99, 102, 241, 0.12), transparent 28%),
+          radial-gradient(circle at top right, rgba(168, 85, 247, 0.12), transparent 24%),
+          linear-gradient(180deg, #eef2ff 0%, #ffffff 30%, #f8fafc 100%);
+        color: #0f172a;
+      }
+
+      .text-gradient {
+        background: linear-gradient(120deg, #c4b5fd 0%, #818cf8 35%, #a855f7 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .hero-grid {
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+        background-size: 42px 42px;
+        mask-image: radial-gradient(circle at center, black 45%, transparent 92%);
+      }
+
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+      }
+
+      .surface-panel {
+        background: rgba(255, 255, 255, 0.76);
+        border: 1px solid rgba(148, 163, 184, 0.16);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+      }
+
+      .interactive-card {
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease,
+          border-color 0.3s ease,
+          background-color 0.3s ease;
+      }
+
+      .interactive-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 28px 70px rgba(15, 23, 42, 0.16);
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+          opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .gradient-stroke {
+        position: relative;
+      }
+
+      .gradient-stroke::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        padding: 1px;
+        border-radius: inherit;
+        background: linear-gradient(
+          135deg,
+          rgba(129, 140, 248, 0.45),
+          rgba(168, 85, 247, 0.25),
+          rgba(255, 255, 255, 0.4)
+        );
+        -webkit-mask:
+          linear-gradient(#fff 0 0) content-box,
+          linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+      }
+
+      .logo-tile img {
+        transition:
+          filter 0.3s ease,
+          transform 0.3s ease;
+      }
+
+      .logo-tile:hover img {
+        filter: grayscale(0);
+        transform: scale(1.03);
+      }
+    </style>
+  </head>
+  <body class="antialiased selection:bg-primary/20 selection:text-ink">
+    <div class="pointer-events-none fixed inset-0 overflow-hidden">
+      <div class="absolute -top-24 left-0 h-72 w-72 rounded-full bg-primary/20 blur-3xl"></div>
+      <div class="absolute right-0 top-1/3 h-96 w-96 rounded-full bg-secondary/20 blur-3xl"></div>
+      <div class="absolute bottom-0 left-1/4 h-80 w-80 rounded-full bg-indigo-200/40 blur-3xl"></div>
+    </div>
+
+    <header class="fixed inset-x-0 top-0 z-50">
+      <div class="mx-auto max-w-7xl px-4 pt-4 sm:px-6 lg:px-8">
+        <div
+          class="rounded-2xl border border-white/10 bg-slate-950/65 px-4 py-3 shadow-glow backdrop-blur-xl transition duration-300 sm:px-6"
+        >
+          <div class="flex items-center justify-between gap-4">
+            <a href="#home" class="flex items-center gap-3">
+              <div class="h-11 w-11 overflow-hidden rounded-2xl border border-white/10 bg-white/10">
+                <img
+                  src="https://lh3.googleusercontent.com/aida/ADBb0ujgs6kCH5T-u8HZvvpciTCAtMAup3khu4V5Tza-631f1jOu8iDHiriavz1dOVh7nBpaLFIiLRjFNscsLxX_LqPXA39dc2a439uGMd0qHnpztC5MSwRp9iAr3zwVYygmhqS5GUpQluUiYcxtRuaIakj2CiCd07Edj6nzp1694yb7lMdgnZi71KH7niLcU_PO-5S6a9S2JZJeMPbPPs4y6Im2YfuR6fmfFtLBnaG8FVbjqPt8xSjN1MxWIjozQ51l9yhYlOP8A7K3BT0"
+                  alt="SkillBugz Logo"
+                  class="h-full w-full object-cover"
+                  decoding="async"
+                />
+              </div>
+              <div class="leading-none text-white">
+                <p class="font-display text-lg font-bold tracking-[0.18em]">SKILLBUGZ</p>
+                <p class="mt-1 text-[10px] uppercase tracking-[0.32em] text-slate-300">
+                  Connect. Collaborate. Conquer.
+                </p>
+              </div>
+            </a>
+
+            <nav class="hidden items-center gap-8 text-sm font-medium text-slate-200 md:flex">
+              <a href="#home" class="transition duration-300 hover:text-white">Home</a>
+              <a href="#about" class="transition duration-300 hover:text-white">About</a>
+              <a href="#members" class="transition duration-300 hover:text-white">Members</a>
+              <a href="#benefits" class="transition duration-300 hover:text-white">Benefits</a>
+              <a href="#hackathons" class="transition duration-300 hover:text-white">Hackathons</a>
+              <a href="#contact" class="transition duration-300 hover:text-white">Contact</a>
+            </nav>
+
+            <div class="hidden items-center gap-3 md:flex">
+              <a
+                href="#projects"
+                class="rounded-xl border border-white/15 px-4 py-2 text-sm font-semibold text-white transition duration-300 hover:border-white/30 hover:bg-white/10"
+              >
+                Explore Work
+              </a>
+              <a
+                href="https://chat.whatsapp.com/D5HuMJG9gpk0NrLgPllCwl"
+                target="_blank"
+                rel="noreferrer"
+                class="rounded-xl bg-gradient-to-r from-primary to-secondary px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-primary/30 transition duration-300 hover:-translate-y-0.5 hover:shadow-glow"
+              >
+                Join SkillBugz
+              </a>
+            </div>
+
+            <button
+              id="menu-button"
+              type="button"
+              class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white transition duration-300 hover:bg-white/15 md:hidden"
+              aria-expanded="false"
+              aria-controls="mobile-menu"
+              aria-label="Toggle navigation menu"
+            >
+              <svg
+                id="menu-icon-open"
+                class="h-5 w-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 6h16M4 12h16M4 18h16"
+                ></path>
+              </svg>
+              <svg
+                id="menu-icon-close"
+                class="hidden h-5 w-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M6 18L18 6M6 6l12 12"
+                ></path>
+              </svg>
+            </button>
+          </div>
+
+          <div id="mobile-menu" class="hidden pt-4 md:hidden">
+            <div class="space-y-2 rounded-2xl border border-white/10 bg-white/5 p-3 text-sm text-slate-200">
+              <a href="#home" class="block rounded-xl px-3 py-2 transition duration-300 hover:bg-white/10">Home</a>
+              <a href="#about" class="block rounded-xl px-3 py-2 transition duration-300 hover:bg-white/10">About</a>
+              <a href="#members" class="block rounded-xl px-3 py-2 transition duration-300 hover:bg-white/10">Members</a>
+              <a href="#benefits" class="block rounded-xl px-3 py-2 transition duration-300 hover:bg-white/10">Benefits</a>
+              <a href="#hackathons" class="block rounded-xl px-3 py-2 transition duration-300 hover:bg-white/10">Hackathons</a>
+              <a href="#contact" class="block rounded-xl px-3 py-2 transition duration-300 hover:bg-white/10">Contact</a>
+              <a
+                href="https://chat.whatsapp.com/D5HuMJG9gpk0NrLgPllCwl"
+                target="_blank"
+                rel="noreferrer"
+                class="mt-2 block rounded-xl bg-gradient-to-r from-primary to-secondary px-3 py-2.5 text-center font-semibold text-white transition duration-300 hover:opacity-90"
+              >
+                Join SkillBugz
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="relative overflow-hidden">
+      <section id="home" class="relative isolate overflow-hidden bg-slate-950 pb-24 pt-36 sm:pt-40">
+        <div class="hero-grid absolute inset-0 opacity-60"></div>
+        <div class="absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-primary/25 to-transparent"></div>
+        <div class="absolute -left-12 top-20 h-64 w-64 rounded-full bg-primary/25 blur-3xl"></div>
+        <div class="absolute right-0 top-24 h-72 w-72 rounded-full bg-secondary/20 blur-3xl"></div>
+
+        <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="grid items-center gap-14 lg:grid-cols-[1.08fr_0.92fr]">
+            <div class="reveal">
+              <div
+                class="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-4 py-2 text-sm font-medium text-slate-100 shadow-lg shadow-black/10 backdrop-blur-md"
+              >
+                <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+                Student-powered tech community for builders, collaborators, and problem-solvers
+              </div>
+              <h1
+                class="max-w-3xl font-display text-5xl font-bold tracking-tight text-white sm:text-6xl xl:text-7xl"
+              >
+                Learn. <span class="text-gradient">Build.</span> Grow. Together.
+              </h1>
+              <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-300 sm:text-xl">
+                SkillBugz brings passionate students together to learn emerging technologies,
+                collaborate on real ideas, prepare for hackathons, and grow into confident builders.
+              </p>
+              <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+                <a
+                  href="https://chat.whatsapp.com/D5HuMJG9gpk0NrLgPllCwl"
+                  target="_blank"
+                  rel="noreferrer"
+                  class="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-primary to-secondary px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-primary/35 transition duration-300 hover:-translate-y-1 hover:shadow-glow"
+                >
+                  Join SkillBugz
+                  <svg
+                    class="h-5 w-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M13 7l5 5m0 0l-5 5m5-5H6"
+                    ></path>
+                  </svg>
+                </a>
+                <a
+                  href="#about"
+                  class="inline-flex items-center justify-center rounded-2xl border border-white/15 bg-white/5 px-6 py-3.5 text-base font-semibold text-white transition duration-300 hover:-translate-y-1 hover:border-white/30 hover:bg-white/10"
+                >
+                  Discover the Community
+                </a>
+              </div>
+
+              <div class="mt-12 grid gap-4 sm:grid-cols-3">
+                <div class="glass-panel rounded-3xl p-5">
+                  <p class="text-3xl font-bold text-white">10+</p>
+                  <p class="mt-2 text-sm text-slate-300">Active members growing the community</p>
+                </div>
+                <div class="glass-panel rounded-3xl p-5">
+                  <p class="text-3xl font-bold text-white">Hackathon Ready</p>
+                  <p class="mt-2 text-sm text-slate-300">Training for SIH, Google challenges, and more</p>
+                </div>
+                <div class="glass-panel rounded-3xl p-5">
+                  <p class="text-3xl font-bold text-white">Hands-on</p>
+                  <p class="mt-2 text-sm text-slate-300">Projects, mentorship, and collaborative learning</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="reveal lg:justify-self-end" style="transition-delay: 120ms">
+              <div class="relative mx-auto max-w-xl">
+                <div class="absolute -left-8 top-8 hidden h-24 w-24 rounded-full bg-primary/40 blur-3xl sm:block"></div>
+                <div class="absolute -right-6 bottom-0 hidden h-28 w-28 rounded-full bg-secondary/35 blur-3xl sm:block"></div>
+
+                <div class="glass-panel relative overflow-hidden rounded-[2rem] p-6 shadow-glow sm:p-8">
+                  <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary via-violet-300 to-secondary"></div>
+                  <div class="flex items-start justify-between gap-4">
+                    <div>
+                      <p class="text-sm font-semibold uppercase tracking-[0.28em] text-slate-300">
+                        Community Pulse
+                      </p>
+                      <h2 class="mt-3 text-2xl font-bold text-white sm:text-3xl">
+                        A space built for ambitious students
+                      </h2>
+                    </div>
+                    <div class="rounded-2xl border border-white/10 bg-white/10 px-3 py-2 text-right">
+                      <p class="text-xs uppercase tracking-[0.25em] text-slate-300">Live vibe</p>
+                      <p class="mt-1 text-sm font-semibold text-white">Collaborative</p>
+                    </div>
+                  </div>
+
+                  <div class="mt-8 grid gap-4">
+                    <div class="rounded-3xl border border-white/10 bg-white/10 p-5">
+                      <div class="flex items-center justify-between">
+                        <div>
+                          <p class="text-sm font-semibold text-white">Workshops & learning sprints</p>
+                          <p class="mt-1 text-sm text-slate-300">
+                            Structured sessions to help members upskill faster.
+                          </p>
+                        </div>
+                        <div class="h-12 w-12 rounded-2xl bg-primary/20 p-3 text-primary">
+                          <svg
+                            class="h-full w-full"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                            ></path>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="rounded-3xl border border-white/10 bg-slate-950/35 p-5">
+                      <div class="flex items-center justify-between">
+                        <div>
+                          <p class="text-sm font-semibold text-white">Project collaboration</p>
+                          <p class="mt-1 text-sm text-slate-300">
+                            Team up with peers across development, design, and AI.
+                          </p>
+                        </div>
+                        <div class="flex -space-x-2">
+                          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-900/40 bg-violet-400 text-sm font-bold text-white">AV</span>
+                          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-900/40 bg-blue-400 text-sm font-bold text-white">SP</span>
+                          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-900/40 bg-emerald-400 text-sm font-bold text-white">RS</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="grid gap-4 sm:grid-cols-2">
+                      <div class="rounded-3xl border border-white/10 bg-white/10 p-5">
+                        <p class="text-xs uppercase tracking-[0.24em] text-slate-400">Focus</p>
+                        <p class="mt-3 text-lg font-semibold text-white">Hackathon exposure</p>
+                        <p class="mt-2 text-sm text-slate-300">
+                          Learn how to ideate, build, and pitch under pressure.
+                        </p>
+                      </div>
+                      <div class="rounded-3xl border border-white/10 bg-white/10 p-5">
+                        <p class="text-xs uppercase tracking-[0.24em] text-slate-400">Outcome</p>
+                        <p class="mt-3 text-lg font-semibold text-white">Career growth</p>
+                        <p class="mt-2 text-sm text-slate-300">
+                          Strengthen portfolios, confidence, and networks.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="absolute -bottom-6 left-6 hidden rounded-2xl border border-white/15 bg-white/10 px-4 py-3 text-sm text-white shadow-lg backdrop-blur-xl md:block"
+                >
+                  Workshops, mentorship, projects, and momentum.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="relative -mt-10 pb-24 pt-8 sm:pt-12">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="mb-14 text-center reveal">
+            <span
+              class="inline-flex items-center rounded-full border border-primary/15 bg-primary/5 px-4 py-2 text-sm font-semibold text-primary"
+            >
+              About SkillBugz
+            </span>
+            <h2 class="mt-5 font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+              Built for students who want to do more than just watch
+            </h2>
+            <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-600">
+              SkillBugz creates a focused, welcoming environment where curiosity turns into
+              collaboration and collaboration turns into real progress.
+            </p>
+          </div>
+
+          <div class="grid gap-6 md:grid-cols-2">
+            <article class="reveal surface-panel interactive-card gradient-stroke rounded-[2rem] p-8 shadow-card">
+              <div class="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-indigo-100 text-primary">
+                <svg
+                  class="h-8 w-8"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+                  ></path>
+                </svg>
+              </div>
+              <h3 class="text-3xl font-bold text-ink">What is SkillBugz?</h3>
+              <p class="mt-4 text-base leading-8 text-slate-600">
+                SkillBugz is a student-driven community that brings together passionate individuals
+                from diverse backgrounds to learn, collaborate, innovate and create impact through
+                technology.
+              </p>
+            </article>
+
+            <article
+              class="reveal surface-panel interactive-card gradient-stroke rounded-[2rem] p-8 shadow-card"
+              style="transition-delay: 120ms"
+            >
+              <div class="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-600">
+                <svg
+                  class="h-8 w-8"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                  ></path>
+                </svg>
+              </div>
+              <h3 class="text-3xl font-bold text-ink">Our Goal</h3>
+              <p class="mt-4 text-base leading-8 text-slate-600">
+                To empower every member with the right resources, mentorship and opportunities to
+                build real-world solutions, enhance their skills and make a difference in the tech
+                community.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="pb-24">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="mb-14 text-center reveal">
+            <span
+              class="inline-flex items-center rounded-full border border-primary/15 bg-primary/5 px-4 py-2 text-sm font-semibold text-primary"
+            >
+              Why Join
+            </span>
+            <h2 class="mt-5 font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+              Everything you need to learn faster and build smarter
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-5">
+            <article class="reveal surface-panel interactive-card rounded-[2rem] p-8 shadow-card">
+              <div class="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-purple-50 text-purple-500">
+                <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                  ></path>
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-ink">Skill Development</h3>
+              <p class="mt-3 text-sm leading-7 text-slate-600">
+                Learn new technologies, attend workshops, and improve through hands-on projects.
+              </p>
+            </article>
+
+            <article
+              class="reveal surface-panel interactive-card rounded-[2rem] p-8 shadow-card"
+              style="transition-delay: 80ms"
+            >
+              <div class="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-50 text-blue-500">
+                <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
+                  ></path>
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-ink">Collaborative Learning</h3>
+              <p class="mt-3 text-sm leading-7 text-slate-600">
+                Work with like-minded peers, share knowledge and grow together.
+              </p>
+            </article>
+
+            <article
+              class="reveal surface-panel interactive-card rounded-[2rem] p-8 shadow-card"
+              style="transition-delay: 160ms"
+            >
+              <div class="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-500">
+                <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M13 10V3L4 14h7v7l9-11h-7z"
+                  ></path>
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-ink">Hands-on Experience</h3>
+              <p class="mt-3 text-sm leading-7 text-slate-600">
+                Gain practical exposure through real-world projects and problem solving.
+              </p>
+            </article>
+
+            <article
+              class="reveal surface-panel interactive-card rounded-[2rem] p-8 shadow-card"
+              style="transition-delay: 240ms"
+            >
+              <div class="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-50 text-amber-500">
+                <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                  ></path>
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-ink">Hackathon Exposure</h3>
+              <p class="mt-3 text-sm leading-7 text-slate-600">
+                Participate in top hackathons like SIH, Google Solution Challenge, GFG and more.
+              </p>
+            </article>
+
+            <article
+              class="reveal surface-panel interactive-card rounded-[2rem] p-8 shadow-card"
+              style="transition-delay: 320ms"
+            >
+              <div class="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-pink-50 text-pink-500">
+                <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
+                  ></path>
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-ink">Career Growth</h3>
+              <p class="mt-3 text-sm leading-7 text-slate-600">
+                Build your portfolio, expand your network and unlock amazing opportunities.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="pb-24">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="mb-14 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+            <div class="reveal">
+              <span
+                class="inline-flex items-center rounded-full border border-primary/15 bg-primary/5 px-4 py-2 text-sm font-semibold text-primary"
+              >
+                Featured Projects
+              </span>
+              <h2 class="mt-5 font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+                The kind of work SkillBugz members can shape together
+              </h2>
+            </div>
+            <p class="max-w-2xl reveal text-base leading-8 text-slate-600" style="transition-delay: 100ms">
+              A portfolio-style snapshot of collaborative builds the community can pursue across
+              product thinking, design, full stack development, and AI.
+            </p>
+          </div>
+
+          <div class="grid gap-6 lg:grid-cols-3">
+            <article class="reveal surface-panel interactive-card overflow-hidden rounded-[2rem] shadow-card">
+              <div class="aspect-[16/10] bg-gradient-to-br from-primary via-indigo-500 to-slate-900 p-6 text-white">
+                <div class="flex h-full flex-col justify-between rounded-[1.5rem] border border-white/15 bg-white/10 p-6">
+                  <div class="flex items-center justify-between">
+                    <span class="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.22em]">
+                      Community Build
+                    </span>
+                    <span class="text-sm text-white/80">Productivity</span>
+                  </div>
+                  <div>
+                    <p class="text-sm text-white/75">Smart collaboration workflow</p>
+                    <h3 class="mt-3 text-2xl font-bold">Hackathon Command Center</h3>
+                  </div>
+                </div>
+              </div>
+              <div class="p-8">
+                <p class="text-base leading-8 text-slate-600">
+                  A team coordination dashboard for idea tracking, mentor check-ins, task ownership,
+                  and pitch prep during hackathons.
+                </p>
+                <div class="mt-6 flex flex-wrap gap-2">
+                  <span class="rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-primary">Full Stack</span>
+                  <span class="rounded-full bg-violet-50 px-3 py-1 text-xs font-semibold text-secondary">UI/UX</span>
+                  <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">Teamwork</span>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="reveal surface-panel interactive-card overflow-hidden rounded-[2rem] shadow-card"
+              style="transition-delay: 120ms"
+            >
+              <div class="aspect-[16/10] bg-gradient-to-br from-secondary via-fuchsia-500 to-slate-900 p-6 text-white">
+                <div class="flex h-full flex-col justify-between rounded-[1.5rem] border border-white/15 bg-white/10 p-6">
+                  <div class="flex items-center justify-between">
+                    <span class="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.22em]">
+                      AI Track
+                    </span>
+                    <span class="text-sm text-white/80">Career Growth</span>
+                  </div>
+                  <div>
+                    <p class="text-sm text-white/75">Practical learning meets impact</p>
+                    <h3 class="mt-3 text-2xl font-bold">AI Career Companion</h3>
+                  </div>
+                </div>
+              </div>
+              <div class="p-8">
+                <p class="text-base leading-8 text-slate-600">
+                  An AI-powered portfolio assistant that helps students organize skills, present
+                  projects clearly, and prepare for internships.
+                </p>
+                <div class="mt-6 flex flex-wrap gap-2">
+                  <span class="rounded-full bg-fuchsia-50 px-3 py-1 text-xs font-semibold text-fuchsia-600">AI/ML</span>
+                  <span class="rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-primary">Frontend</span>
+                  <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">Mentorship</span>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="reveal surface-panel interactive-card overflow-hidden rounded-[2rem] shadow-card"
+              style="transition-delay: 240ms"
+            >
+              <div class="aspect-[16/10] bg-gradient-to-br from-slate-900 via-indigo-700 to-secondary p-6 text-white">
+                <div class="flex h-full flex-col justify-between rounded-[1.5rem] border border-white/15 bg-white/10 p-6">
+                  <div class="flex items-center justify-between">
+                    <span class="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.22em]">
+                      Social Impact
+                    </span>
+                    <span class="text-sm text-white/80">Campus Innovation</span>
+                  </div>
+                  <div>
+                    <p class="text-sm text-white/75">Problem solving with purpose</p>
+                    <h3 class="mt-3 text-2xl font-bold">Campus Problem Solver</h3>
+                  </div>
+                </div>
+              </div>
+              <div class="p-8">
+                <p class="text-base leading-8 text-slate-600">
+                  A collaborative platform where students identify real campus issues and prototype
+                  practical tech solutions with mentor guidance.
+                </p>
+                <div class="mt-6 flex flex-wrap gap-2">
+                  <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-600">Impact</span>
+                  <span class="rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-primary">Product</span>
+                  <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">Hackathons</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="hackathons" class="pb-24">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="surface-panel gradient-stroke overflow-hidden rounded-[2.25rem] p-8 shadow-card sm:p-12">
+            <div class="mx-auto max-w-3xl text-center reveal">
+              <span
+                class="inline-flex items-center rounded-full border border-primary/15 bg-primary/5 px-4 py-2 text-sm font-semibold text-primary"
+              >
+                Hackathons & Competitions
+              </span>
+              <h2 class="mt-5 font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+                Built to help members step confidently into major challenges
+              </h2>
+              <p class="mt-4 text-lg leading-8 text-slate-600">
+                SkillBugz prepares and motivates its members to participate in national and global
+                hackathons through collaboration, accountability, and practical experience.
+              </p>
+            </div>
+
+            <div class="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+              <div class="logo-tile reveal rounded-[2rem] border border-slate-200/70 bg-white/90 p-8 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+                <img
+                  src="https://lh3.googleusercontent.com/aida/ADBb0uimGKuwBxr3wxidtRMFaAi18lAu-LyJCSse6zGGd64Eb2C2cs3Uh_Bd57il5ilmtSisuwn0jEvchPu5CCuSObhRNAM5sWIKE8RUFG7SpwTQqamjnvKGifTq6ulMStJtqBD9XkzDVkznt5AwkG2I7G1kd6p7mc50cVAK_1RE4H_BqYMMtoh1qiFvLp5eFva8UtV3HAsV-WSPgDCcQ6AW19bEEpAQKEeWT9zry-GbyOr59s68X-luGlwsri4a4EGZ9eBZxa4BQTb439U"
+                  alt="Smart India Hackathon"
+                  class="mx-auto max-h-16 w-full object-contain grayscale"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <p class="mt-5 text-center text-sm font-semibold text-slate-600">Smart India Hackathon</p>
+              </div>
+
+              <div
+                class="logo-tile reveal rounded-[2rem] border border-slate-200/70 bg-white/90 p-8 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+                style="transition-delay: 90ms"
+              >
+                <img
+                  src="https://lh3.googleusercontent.com/aida/ADBb0ug0Xe7WZCZPRk753yXMBvqY3HgbNIaVwCQePpX0Q2U1XIzlkJQIflexvMHemF0PolRM_1URy1t2e5S0vOFBVODxuJU80ZCCuN3S8447b9uQU2U7Kv-po3eoL3tsAFzU0riIY0q-TEQJhWxJmcZ3oozl4HBpIBq4g3Y3AEYcvqW2fAJSljBU5XeWStJ4CSMlOP82tRUGJ60IaMQKt9tVfQpXyJGfwcLq_kofZfnMXCTfK-1Oi1umNarUjK9hnzoEYLDBgVfD-uCV2A"
+                  alt="Google AI Hackathon"
+                  class="mx-auto max-h-16 w-full object-contain grayscale"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <p class="mt-5 text-center text-sm font-semibold text-slate-600">Google AI Hackathon</p>
+              </div>
+
+              <div
+                class="reveal rounded-[2rem] border border-slate-200/70 bg-gradient-to-br from-primary/5 via-white to-secondary/10 p-8 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+                style="transition-delay: 180ms"
+              >
+                <div class="flex h-full flex-col justify-between">
+                  <div>
+                    <div class="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-100 text-amber-600">
+                      <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M12 8c-1.657 0-3 1.567-3 3.5S10.343 15 12 15s3-1.567 3-3.5S13.657 8 12 8zm0 0V3m0 12v6m9-9h-6M9 12H3"
+                        ></path>
+                      </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-ink">GFG & coding events</h3>
+                    <p class="mt-3 text-base leading-8 text-slate-600">
+                      Sharpen problem-solving, coding confidence, and competitive readiness.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="reveal rounded-[2rem] border border-dashed border-primary/30 bg-slate-950 p-8 text-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+                style="transition-delay: 270ms"
+              >
+                <div class="flex h-full flex-col justify-between">
+                  <div>
+                    <div class="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10">
+                      <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M12 6v6m0 0v6m0-6h6m-6 0H6"
+                        ></path>
+                      </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold">And many more...</h3>
+                    <p class="mt-3 text-base leading-8 text-slate-300">
+                      The goal is simple: help members show up prepared, supported, and ready to
+                      compete.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="members" class="bg-slate-950 py-24 text-white">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="mb-14 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+            <div class="reveal">
+              <span
+                class="inline-flex items-center rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-violet-200"
+              >
+                Meet Our Community
+              </span>
+              <h2 class="mt-5 font-display text-4xl font-bold tracking-tight sm:text-5xl">
+                Diverse skills. Shared ambition.
+              </h2>
+            </div>
+            <a
+              href="#contact"
+              class="reveal inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition duration-300 hover:-translate-y-1 hover:bg-white/10"
+              style="transition-delay: 100ms"
+            >
+              View All Members
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                ></path>
+              </svg>
+            </a>
+          </div>
+
+          <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+            <article class="reveal interactive-card rounded-[2rem] border border-white/10 bg-white/5 p-6 backdrop-blur-xl">
+              <div class="mb-5 h-1 w-20 rounded-full bg-gradient-to-r from-primary to-secondary"></div>
+              <div class="mb-5 flex items-center gap-4">
+                <img
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyfb5k4MvtQHYux3Od021Sy5m3WEtLkeZBSJwc1KIh4yShdklV4FeO_gfXHKKolO9f56B-EGRvoqP1LanMGbTVGoCSJRajXuPUgpBtTY8PgnB3TnVy4_14Pxeia5F0mzfnDxtgTnNfL3JYL8FsWMn2IoJmFVLubw79Z5icKeIibA0UTpLaZL_FRvaj0u3ucfR1s4KT3TIxHnwUAcJhcfwrGHcUyNyj9ic8otH_OUBJzqC0PQoOpIEuaA3dZ8AjT66u3l1qXsjRRu5S"
+                  alt="Aman Verma"
+                  class="h-16 w-16 rounded-2xl object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div>
+                  <h3 class="text-xl font-bold">Aman Verma</h3>
+                  <span class="mt-2 inline-flex rounded-full bg-primary/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-violet-200">
+                    Full Stack Developer
+                  </span>
+                </div>
+              </div>
+              <p class="text-sm text-slate-300">aman.verma@skillbugz.dev</p>
+              <p class="mt-4 text-sm leading-7 text-slate-300">
+                Brings product-minded engineering energy to collaborative projects and community builds.
+              </p>
+              <div class="mt-6 flex gap-3 text-slate-300">
+                <a href="#" class="rounded-xl border border-white/10 p-2 transition duration-300 hover:border-white/25 hover:text-white" aria-label="Aman Verma on LinkedIn">
+                  <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24">
+                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path>
+                  </svg>
+                </a>
+                <a href="#" class="rounded-xl border border-white/10 p-2 transition duration-300 hover:border-white/25 hover:text-white" aria-label="Aman Verma on GitHub">
+                  <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24">
+                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.042-1.416-4.042-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path>
+                  </svg>
+                </a>
+                <a href="#" class="rounded-xl border border-white/10 p-2 transition duration-300 hover:border-white/25 hover:text-white" aria-label="Email Aman Verma">
+                  <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24">
+                    <path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 4.612l3.824 3.091 3.824-3.091 5.104 6.303h-17.856l5.104-6.303zm10.501-4.612l4.623 3.746v9.458l-4.623-5.712v-7.492z"></path>
+                  </svg>
+                </a>
+              </div>
+            </article>
+
+            <article
+              class="reveal interactive-card rounded-[2rem] border border-white/10 bg-white/5 p-6 backdrop-blur-xl"
+              style="transition-delay: 100ms"
+            >
+              <div class="mb-5 h-1 w-20 rounded-full bg-gradient-to-r from-sky-400 to-primary"></div>
+              <div class="mb-5 flex items-center gap-4">
+                <img
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTtYlfET1PbVIokqiRsQhOqw3gB6vHmmSSqrWvIOybPxWGfeGofWGpfKPcYfbeZ2-B9fTGpVqpwzHUibyGe66b6fIK_6uB2LUHOmxku1BEOOZAAL9Cpb8zv2ZoSJvmuXaIa3cZHvm0NE2ubW425nWmajovBPU4ai3BaEr57MkZTUZsD1MgzLx57PRYFu1e12UET7QAodQ8t1lvVoJfy4MyQN-hpCBs2A4dUZc6gRItd6uLhChn4Ne-HY42P3ZzbY66LYqzlDyQDEzW"
+                  alt="Sneha Patel"
+                  class="h-16 w-16 rounded-2xl object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div>
+                  <h3 class="text-xl font-bold">Sneha Patel</h3>
+                  <span class="mt-2 inline-flex rounded-full bg-sky-400/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-sky-200">
+                    UI/UX Designer
+                  </span>
+                </div>
+              </div>
+              <p class="text-sm text-slate-300">sneha.patel@skillbugz.dev</p>
+              <p class="mt-4 text-sm leading-7 text-slate-300">
+                Shapes intuitive experiences and visual systems that make ideas easier to understand and use.
+              </p>
+              <div class="mt-6 flex gap-3 text-slate-300">
+                <a href="#" class="rounded-xl border border-white/10 p-2 transition duration-300 hover:border-white/25 hover:text-white" aria-label="Sneha Patel on LinkedIn">
+                  <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24">
+                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path>
+                  </svg>
+                </a>
+                <a href="#" class="rounded-xl border border-white/10 p-2 transition duration-300 hover:border-white/25 hover:text-white" aria-label="Sneha Patel on Dribbble">
+                  <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24">
+                    <path d="M12 2c5.514 0 10 4.486 10 10s-4.486 10-10 10-10-4.486-10-10 4.486-10 10-10zm0-2c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm0 6c-3.313 0-6 2.687-6 6s2.687 6 6 6 6-2.687 6-6-2.687-6-6-6zm0 10c-2.206 0-4-1.794-4-4s1.794-4 4-4 4 1.794 4 4-1.794 4-4 4zm4.25-10.25c.414 0 .75.336.75.75s-.336.75-.75.75-.75-.336-.75-.75.336-.75.75-.75z"></path>
+                  </svg>
+                </a>
+                <a href="#" class="rounded-xl border border-white/10 p-2 transition duration-300 hover:border-white/25 hover:text-white" aria-label="Email Sneha Patel">
+                  <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24">
+                    <path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 4.612l3.824 3.091 3.824-3.091 5.104 6.303h-17.856l5.104-6.303zm10.501-4.612l4.623 3.746v9.458l-4.623-5.712v-7.492z"></path>
+                  </svg>
+                </a>
+              </div>
+            </article>
+
+            <article
+              class="reveal interactive-card rounded-[2rem] border border-white/10 bg-white/5 p-6 backdrop-blur-xl"
+              style="transition-delay: 200ms"
+            >
+              <div class="mb-5 h-1 w-20 rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400"></div>
+              <div class="mb-5 flex items-center gap-4">
+                <img
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuCK99x3LulnfVNZmjo8Hs4cgYz5bn4Tx4v-Z0mh73JOQpRgvgMBkCpLau3A8ALq1cocywSLdSXCwSO7c1gEWSxyYff-Yue9Ke1RWvTH2sdg7h13w42lEkrP3pEuGYnSvNnQ2K_nw4LgjVK4aXSzhvA_W-Nk8IRYoc1Z28DGdiAJoOMLIoUkKljActrN4dt9Kxt115DOuccPPBYWcf0bJncbyKSzBKZ6Efk8eYazCP_e1HbLuEbuy_4TUv9yKXp6TB3CaTNDImqBuqAU"
+                  alt="Rohit Singh"
+                  class="h-16 w-16 rounded-2xl object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div>
+                  <h3 class="text-xl font-bold">Rohit Singh</h3>
+                  <span class="mt-2 inline-flex rounded-full bg-emerald-400/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-emerald-200">
+                    Backend Developer
+                  </span>
+                </div>
+              </div>
+              <p class="text-sm text-slate-300">rohit.singh@skillbugz.dev</p>
+              <p class="mt-4 text-sm leading-7 text-slate-300">
+                Focused on systems, reliability, and helping teams turn concepts into working products.
+              </p>
+              <div class="mt-6 flex gap-3 text-slate-300">
+                <a href="#" class="rounded-xl border border-white/10 p-2 transition duration-300 hover:border-white/25 hover:text-white" aria-label="Rohit Singh on LinkedIn">
+                  <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24">
+                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path>
+                  </svg>
+                </a>
+                <a href="#" class="rounded-xl border border-white/10 p-2 transition duration-300 hover:border-white/25 hover:text-white" aria-label="Rohit Singh on GitHub">
+                  <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24">
+                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.042-1.416-4.042-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path>
+                  </svg>
+                </a>
+                <a href="#" class="rounded-xl border border-white/10 p-2 transition duration-300 hover:border-white/25 hover:text-white" aria-label="Email Rohit Singh">
+                  <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24">
+                    <path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 4.612l3.824 3.091 3.824-3.091 5.104 6.303h-17.856l5.104-6.303zm10.501-4.612l4.623 3.746v9.458l-4.623-5.712v-7.492z"></path>
+                  </svg>
+                </a>
+              </div>
+            </article>
+
+            <article
+              class="reveal interactive-card rounded-[2rem] border border-white/10 bg-white/5 p-6 backdrop-blur-xl"
+              style="transition-delay: 300ms"
+            >
+              <div class="mb-5 h-1 w-20 rounded-full bg-gradient-to-r from-amber-300 to-orange-400"></div>
+              <div class="mb-5 flex items-center gap-4">
+                <img
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZ-ug9cF4wTysOfUchNpBeZfhf5Lhlm7IriOc3owHWFOnNteL5GnRESikDUx2GbkC2GckUgahlArXhrwBNH9g54RtkbQAA1V88KlNUCCmO-qIYU9Um-i2832j2Z2OvFcfcXoDog3LmCdFbzUxjo_Vj-fyAB2xdta3qYMvoC4gNTxKNaq-Pj-xV9mTeeSr534m40gkfEXaw8moOVeXZ-bPtYWm_aeoP_neXs3aRk2uIQ4WGDdHUedUHxzXMWaG2LBeiMZCdlQSG7uOB"
+                  alt="Priya Sharma"
+                  class="h-16 w-16 rounded-2xl object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div>
+                  <h3 class="text-xl font-bold">Priya Sharma</h3>
+                  <span class="mt-2 inline-flex rounded-full bg-amber-400/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-200">
+                    AI/ML Enthusiast
+                  </span>
+                </div>
+              </div>
+              <p class="text-sm text-slate-300">priya.sharma@skillbugz.dev</p>
+              <p class="mt-4 text-sm leading-7 text-slate-300">
+                Excited by intelligent systems, experimentation, and using AI to solve meaningful problems.
+              </p>
+              <div class="mt-6 flex gap-3 text-slate-300">
+                <a href="#" class="rounded-xl border border-white/10 p-2 transition duration-300 hover:border-white/25 hover:text-white" aria-label="Priya Sharma on LinkedIn">
+                  <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24">
+                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path>
+                  </svg>
+                </a>
+                <a href="#" class="rounded-xl border border-white/10 p-2 transition duration-300 hover:border-white/25 hover:text-white" aria-label="Priya Sharma on GitHub">
+                  <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24">
+                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.042-1.416-4.042-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path>
+                  </svg>
+                </a>
+                <a href="#" class="rounded-xl border border-white/10 p-2 transition duration-300 hover:border-white/25 hover:text-white" aria-label="Email Priya Sharma">
+                  <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24">
+                    <path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 4.612l3.824 3.091 3.824-3.091 5.104 6.303h-17.856l5.104-6.303zm10.501-4.612l4.623 3.746v9.458l-4.623-5.712v-7.492z"></path>
+                  </svg>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <div class="mt-16 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <div class="reveal rounded-[2rem] border border-white/10 bg-white/5 p-6 backdrop-blur-xl">
+              <p class="text-xs font-semibold uppercase tracking-[0.24em] text-slate-400">Active Members</p>
+              <p
+                class="mt-4 font-display text-5xl font-bold text-white"
+                data-counter
+                data-target="10"
+                data-suffix="+"
+                data-pad="2"
+              >
+                00+
+              </p>
+            </div>
+            <div class="reveal rounded-[2rem] border border-white/10 bg-white/5 p-6 backdrop-blur-xl" style="transition-delay: 90ms">
+              <p class="text-xs font-semibold uppercase tracking-[0.24em] text-slate-400">Projects Built</p>
+              <p
+                class="mt-4 font-display text-5xl font-bold text-white"
+                data-counter
+                data-target="0"
+                data-suffix="+"
+                data-pad="2"
+              >
+                00+
+              </p>
+            </div>
+            <div class="reveal rounded-[2rem] border border-white/10 bg-white/5 p-6 backdrop-blur-xl" style="transition-delay: 180ms">
+              <p class="text-xs font-semibold uppercase tracking-[0.24em] text-slate-400">Hackathons</p>
+              <p
+                class="mt-4 font-display text-5xl font-bold text-white"
+                data-counter
+                data-target="0"
+                data-suffix="+"
+                data-pad="2"
+              >
+                00+
+              </p>
+            </div>
+            <div class="reveal rounded-[2rem] border border-white/10 bg-white/5 p-6 backdrop-blur-xl" style="transition-delay: 270ms">
+              <p class="text-xs font-semibold uppercase tracking-[0.24em] text-slate-400">Events & Workshops</p>
+              <p
+                class="mt-4 font-display text-5xl font-bold text-white"
+                data-counter
+                data-target="0"
+                data-suffix="+"
+                data-pad="2"
+              >
+                00+
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-24">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="mb-14 text-center reveal">
+            <span
+              class="inline-flex items-center rounded-full border border-primary/15 bg-primary/5 px-4 py-2 text-sm font-semibold text-primary"
+            >
+              Testimonials
+            </span>
+            <h2 class="mt-5 font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+              What the community experience feels like
+            </h2>
+          </div>
+
+          <div class="grid gap-6 lg:grid-cols-3">
+            <blockquote class="reveal surface-panel interactive-card rounded-[2rem] p-8 shadow-card">
+              <div class="mb-6 text-primary">
+                <svg class="h-10 w-10" fill="currentColor" viewBox="0 0 32 32">
+                  <path d="M10.667 8C6.248 8 2.667 11.581 2.667 16v8h10.666V13.333H8c0-2.208 1.792-4 4-4h1.333V8h-2.666zm16 0c-4.419 0-8 3.581-8 8v8h10.666V13.333h-5.333c0-2.208 1.792-4 4-4h1.333V8h-2.666z"></path>
+                </svg>
+              </div>
+              <p class="text-lg leading-8 text-slate-700">
+                SkillBugz makes learning feel active. You are not just consuming tutorials, you are
+                surrounded by people building with you.
+              </p>
+              <footer class="mt-8">
+                <p class="font-bold text-ink">Aman Verma</p>
+                <p class="text-sm text-slate-500">Full Stack Developer</p>
+              </footer>
+            </blockquote>
+
+            <blockquote
+              class="reveal surface-panel interactive-card rounded-[2rem] p-8 shadow-card"
+              style="transition-delay: 100ms"
+            >
+              <div class="mb-6 text-secondary">
+                <svg class="h-10 w-10" fill="currentColor" viewBox="0 0 32 32">
+                  <path d="M10.667 8C6.248 8 2.667 11.581 2.667 16v8h10.666V13.333H8c0-2.208 1.792-4 4-4h1.333V8h-2.666zm16 0c-4.419 0-8 3.581-8 8v8h10.666V13.333h-5.333c0-2.208 1.792-4 4-4h1.333V8h-2.666z"></path>
+                </svg>
+              </div>
+              <p class="text-lg leading-8 text-slate-700">
+                The best part is the balance between creativity and structure. There is room to
+                explore ideas, but also a strong push toward execution.
+              </p>
+              <footer class="mt-8">
+                <p class="font-bold text-ink">Sneha Patel</p>
+                <p class="text-sm text-slate-500">UI/UX Designer</p>
+              </footer>
+            </blockquote>
+
+            <blockquote
+              class="reveal surface-panel interactive-card rounded-[2rem] p-8 shadow-card"
+              style="transition-delay: 200ms"
+            >
+              <div class="mb-6 text-indigo-500">
+                <svg class="h-10 w-10" fill="currentColor" viewBox="0 0 32 32">
+                  <path d="M10.667 8C6.248 8 2.667 11.581 2.667 16v8h10.666V13.333H8c0-2.208 1.792-4 4-4h1.333V8h-2.666zm16 0c-4.419 0-8 3.581-8 8v8h10.666V13.333h-5.333c0-2.208 1.792-4 4-4h1.333V8h-2.666z"></path>
+                </svg>
+              </div>
+              <p class="text-lg leading-8 text-slate-700">
+                If you want mentorship, momentum, and a team that helps you level up, this community
+                creates that energy from day one.
+              </p>
+              <footer class="mt-8">
+                <p class="font-bold text-ink">Priya Sharma</p>
+                <p class="text-sm text-slate-500">AI/ML Enthusiast</p>
+              </footer>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <section id="benefits" class="pb-24">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="surface-panel gradient-stroke rounded-[2.25rem] p-8 shadow-card sm:p-12">
+            <div class="mb-14 text-center reveal">
+              <span
+                class="inline-flex items-center rounded-full border border-primary/15 bg-primary/5 px-4 py-2 text-sm font-semibold text-primary"
+              >
+                Benefits After Joining
+              </span>
+              <h2 class="mt-5 font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+                A clear path from curiosity to capability
+              </h2>
+            </div>
+
+            <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+              <article class="reveal text-center">
+                <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-secondary text-white shadow-lg shadow-primary/25 transition duration-300 hover:scale-110">
+                  <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                    ></path>
+                  </svg>
+                </div>
+                <h3 class="text-xl font-bold text-ink">Learn & Upskill</h3>
+                <p class="mt-3 text-sm leading-7 text-slate-600">
+                  Access to resources, workshops and expert sessions.
+                </p>
+              </article>
+
+              <article class="reveal text-center" style="transition-delay: 100ms">
+                <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-400 to-primary text-white shadow-lg shadow-sky-400/25 transition duration-300 hover:scale-110">
+                  <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                    ></path>
+                  </svg>
+                </div>
+                <h3 class="text-xl font-bold text-ink">Real-world Projects</h3>
+                <p class="mt-3 text-sm leading-7 text-slate-600">
+                  Work on impactful projects and build your portfolio.
+                </p>
+              </article>
+
+              <article class="reveal text-center" style="transition-delay: 200ms">
+                <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-400 to-secondary text-white shadow-lg shadow-violet-400/25 transition duration-300 hover:scale-110">
+                  <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+                    ></path>
+                  </svg>
+                </div>
+                <h3 class="text-xl font-bold text-ink">Mentorship</h3>
+                <p class="mt-3 text-sm leading-7 text-slate-600">
+                  Get guidance from experienced mentors and community leaders.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="pb-24">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+            <div class="reveal rounded-[2.25rem] bg-slate-950 p-8 text-white shadow-glow sm:p-10">
+              <span
+                class="inline-flex items-center rounded-full border border-white/10 bg-white/10 px-4 py-2 text-sm font-semibold text-violet-200"
+              >
+                Contact SkillBugz
+              </span>
+              <h2 class="mt-5 font-display text-4xl font-bold tracking-tight sm:text-5xl">
+                Join the next wave of builders
+              </h2>
+              <p class="mt-5 text-base leading-8 text-slate-300">
+                Whether you want to learn, contribute, find collaborators, or prepare for your next
+                hackathon, SkillBugz is built to help you grow with people who care about progress.
+              </p>
+
+              <div class="mt-8 space-y-4">
+                <a
+                  href="https://chat.whatsapp.com/D5HuMJG9gpk0NrLgPllCwl"
+                  target="_blank"
+                  rel="noreferrer"
+                  class="flex items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-5 py-4 transition duration-300 hover:bg-white/10"
+                >
+                  <div>
+                    <p class="text-sm font-semibold text-white">WhatsApp Community</p>
+                    <p class="text-sm text-slate-400">Fastest way to connect and start collaborating</p>
+                  </div>
+                  <svg class="h-5 w-5 text-violet-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M13 7l5 5m0 0l-5 5m5-5H6"
+                    ></path>
+                  </svg>
+                </a>
+
+                <div class="rounded-2xl border border-white/10 bg-white/5 px-5 py-4">
+                  <p class="text-sm font-semibold text-white">Community Focus</p>
+                  <p class="mt-2 text-sm leading-7 text-slate-400">
+                    Learning, projects, mentorship, hackathons, and long-term skill growth.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="reveal surface-panel gradient-stroke rounded-[2.25rem] p-8 shadow-card sm:p-10" style="transition-delay: 100ms">
+              <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <h3 class="text-3xl font-bold text-ink">Send a message</h3>
+                  <p class="mt-2 text-base text-slate-600">
+                    Tell us what you want to learn, build, or collaborate on.
+                  </p>
+                </div>
+                <p class="text-sm font-medium text-slate-500">Frontend demo form</p>
+              </div>
+
+              <form id="contact-form" class="mt-8 grid gap-5">
+                <div class="grid gap-5 sm:grid-cols-2">
+                  <label class="block">
+                    <span class="mb-2 block text-sm font-semibold text-slate-700">Name</span>
+                    <input
+                      type="text"
+                      name="name"
+                      required
+                      placeholder="Your name"
+                      class="w-full rounded-2xl border-slate-200 bg-white/80 px-4 py-3.5 text-slate-900 placeholder:text-slate-400 focus:border-primary focus:ring-primary"
+                    />
+                  </label>
+                  <label class="block">
+                    <span class="mb-2 block text-sm font-semibold text-slate-700">Email</span>
+                    <input
+                      type="email"
+                      name="email"
+                      required
+                      placeholder="you@example.com"
+                      class="w-full rounded-2xl border-slate-200 bg-white/80 px-4 py-3.5 text-slate-900 placeholder:text-slate-400 focus:border-primary focus:ring-primary"
+                    />
+                  </label>
+                </div>
+
+                <label class="block">
+                  <span class="mb-2 block text-sm font-semibold text-slate-700">Message</span>
+                  <textarea
+                    name="message"
+                    rows="6"
+                    required
+                    placeholder="Tell SkillBugz how you'd like to contribute, collaborate, or grow."
+                    class="w-full rounded-2xl border-slate-200 bg-white/80 px-4 py-3.5 text-slate-900 placeholder:text-slate-400 focus:border-primary focus:ring-primary"
+                  ></textarea>
+                </label>
+
+                <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                  <button
+                    type="submit"
+                    class="inline-flex items-center justify-center rounded-2xl bg-gradient-to-r from-primary to-secondary px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-primary/30 transition duration-300 hover:-translate-y-1 hover:shadow-glow"
+                  >
+                    Send Message
+                  </button>
+                  <p id="form-status" class="text-sm text-slate-500" aria-live="polite">
+                    We'll help your message feel seen, even in this frontend-only demo.
+                  </p>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-slate-200/70 bg-white/80 py-10 backdrop-blur-xl">
+      <div class="mx-auto flex max-w-7xl flex-col gap-8 px-4 sm:px-6 lg:px-8 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-lg">
+          <div class="flex items-center gap-3">
+            <div class="h-11 w-11 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+              <img
+                src="https://lh3.googleusercontent.com/aida/ADBb0ujgs6kCH5T-u8HZvvpciTCAtMAup3khu4V5Tza-631f1jOu8iDHiriavz1dOVh7nBpaLFIiLRjFNscsLxX_LqPXA39dc2a439uGMd0qHnpztC5MSwRp9iAr3zwVYygmhqS5GUpQluUiYcxtRuaIakj2CiCd07Edj6nzp1694yb7lMdgnZi71KH7niLcU_PO-5S6a9S2JZJeMPbPPs4y6Im2YfuR6fmfFtLBnaG8FVbjqPt8xSjN1MxWIjozQ51l9yhYlOP8A7K3BT0"
+                alt="SkillBugz Logo"
+                class="h-full w-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div>
+              <p class="font-display text-xl font-bold tracking-[0.18em] text-ink">SKILLBUGZ</p>
+              <p class="text-xs uppercase tracking-[0.28em] text-slate-500">Learn. Build. Grow. Together.</p>
+            </div>
+          </div>
+          <p class="mt-4 text-sm leading-7 text-slate-600">
+            A student-driven community designed to turn ambition into momentum through collaboration,
+            projects, mentorship, and shared growth.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-6 text-sm text-slate-600 sm:flex-row sm:items-center sm:gap-8">
+          <a href="#about" class="transition duration-300 hover:text-primary">About</a>
+          <a href="#projects" class="transition duration-300 hover:text-primary">Projects</a>
+          <a href="#hackathons" class="transition duration-300 hover:text-primary">Hackathons</a>
+          <a href="#contact" class="transition duration-300 hover:text-primary">Contact</a>
+          <div class="flex items-center gap-3">
+            <a
+              href="#"
+              class="rounded-xl border border-slate-200 p-2 transition duration-300 hover:border-primary/30 hover:text-primary"
+              aria-label="LinkedIn"
+            >
+              <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path>
+              </svg>
+            </a>
+            <a
+              href="#"
+              class="rounded-xl border border-slate-200 p-2 transition duration-300 hover:border-primary/30 hover:text-primary"
+              aria-label="GitHub"
+            >
+              <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24">
+                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.042-1.416-4.042-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path>
+              </svg>
+            </a>
+            <a
+              href="https://chat.whatsapp.com/D5HuMJG9gpk0NrLgPllCwl"
+              target="_blank"
+              rel="noreferrer"
+              class="rounded-xl border border-slate-200 p-2 transition duration-300 hover:border-primary/30 hover:text-primary"
+              aria-label="WhatsApp"
+            >
+              <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24">
+                <path d="M20.52 3.449A11.765 11.765 0 0012.044.002C5.495.002.176 5.32.175 11.87c0 2.088.545 4.126 1.581 5.924L.101 23.998l6.356-1.667a11.83 11.83 0 005.586 1.423h.005c6.548 0 11.867-5.319 11.868-11.869a11.79 11.79 0 00-3.396-8.436zm-8.476 18.3h-.004a9.82 9.82 0 01-5.006-1.37l-.36-.214-3.772.989 1.007-3.677-.233-.377a9.815 9.815 0 01-1.507-5.23c.002-5.422 4.414-9.835 9.84-9.835 2.626.001 5.094 1.024 6.95 2.882a9.79 9.79 0 012.879 6.953c-.003 5.423-4.415 9.835-9.834 9.835zm5.394-7.362c-.295-.148-1.748-.863-2.019-.962-.27-.099-.467-.148-.664.149-.197.296-.763.962-.936 1.16-.173.198-.345.222-.64.074-.295-.148-1.246-.459-2.373-1.463-.876-.781-1.467-1.746-1.64-2.042-.172-.296-.018-.456.13-.603.133-.132.295-.345.443-.517.148-.173.197-.296.295-.494.099-.198.05-.371-.025-.52-.073-.148-.664-1.6-.91-2.193-.239-.575-.482-.497-.663-.507l-.566-.01c-.197 0-.517.074-.788.371-.271.296-1.034 1.012-1.034 2.467 0 1.456 1.059 2.863 1.206 3.061.148.198 2.086 3.186 5.052 4.468.706.305 1.258.487 1.688.624.709.225 1.354.193 1.864.117.568-.085 1.748-.715 1.994-1.406.246-.691.246-1.283.172-1.406-.073-.124-.27-.198-.566-.346z"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="mx-auto mt-8 max-w-7xl px-4 text-sm text-slate-500 sm:px-6 lg:px-8">
+        &copy; 2024 SkillBugz. All rights reserved. Connect. Collaborate. Conquer.
+      </div>
+    </footer>
+
+    <script>
+      const menuButton = document.getElementById("menu-button");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const menuIconOpen = document.getElementById("menu-icon-open");
+      const menuIconClose = document.getElementById("menu-icon-close");
+      const mobileLinks = mobileMenu.querySelectorAll("a");
+
+      const toggleMenu = () => {
+        const isOpen = !mobileMenu.classList.contains("hidden");
+        mobileMenu.classList.toggle("hidden");
+        menuButton.setAttribute("aria-expanded", String(!isOpen));
+        menuIconOpen.classList.toggle("hidden");
+        menuIconClose.classList.toggle("hidden");
+      };
+
+      menuButton.addEventListener("click", toggleMenu);
+
+      mobileLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          if (!mobileMenu.classList.contains("hidden")) {
+            toggleMenu();
+          }
+        });
+      });
+
+      const revealElements = document.querySelectorAll(".reveal");
+      const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+
+      revealElements.forEach((element) => revealObserver.observe(element));
+
+      const counters = document.querySelectorAll("[data-counter]");
+      const counterObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+
+            const element = entry.target;
+            const target = Number(element.dataset.target || 0);
+            const suffix = element.dataset.suffix || "";
+            const pad = Number(element.dataset.pad || 0);
+            const duration = 1200;
+            const start = performance.now();
+
+            const formatValue = (value) =>
+              String(value).padStart(pad, "0") + suffix;
+
+            const animate = (now) => {
+              const progress = Math.min((now - start) / duration, 1);
+              const eased = 1 - Math.pow(1 - progress, 3);
+              const current = Math.round(target * eased);
+              element.textContent = formatValue(current);
+              if (progress < 1) {
+                requestAnimationFrame(animate);
+              }
+            };
+
+            requestAnimationFrame(animate);
+            observer.unobserve(element);
+          });
+        },
+        { threshold: 0.5 }
+      );
+
+      counters.forEach((counter) => counterObserver.observe(counter));
+
+      const contactForm = document.getElementById("contact-form");
+      const formStatus = document.getElementById("form-status");
+
+      contactForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        formStatus.textContent = "Thanks! Your message has been captured in this frontend demo.";
+        formStatus.classList.remove("text-slate-500");
+        formStatus.classList.add("text-emerald-600");
+        contactForm.reset();
+      });
+    </script>
+  </body>
+</html>
